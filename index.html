@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan en entreprise – UFA Pierrelatte</title>
+<meta name="theme-color" content="#0E5560">
+<style>
+  html, body { margin:0; height:100%; background:#0E5560; }
+  iframe { position:fixed; inset:0; width:100%; height:100%; border:0; }
+  .attente { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:#fff;
+    font:600 17px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div class="attente" id="attente">Chargement de ton bilan…</div>
+<script>
+  var APP = "https://script.google.com/macros/s/AKfycbzjUxmfFCFes49f0GJfDYQTW7H1po9KeHzeSRZqp_sF3nxPB0rCKSd-A0JIo_p1CKhLgQ/exec";
+  var f = document.createElement("iframe");
+  f.src = APP + location.search;
+  f.allow = "microphone; autoplay";
+  f.title = "Bilan en entreprise";
+  f.onload = function () { document.getElementById("attente").style.display = "none"; };
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
